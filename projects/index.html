@@ -31,7 +31,7 @@
 							<h1>Projects</h1>
 
 							<section>
-								<p>Selected open-source work in autonomous agents, scientific computing, and tools for persistent computational workflows.</p>
+								<p>Selected open-source work in autonomous agents, scientific computing, computer-assisted mathematics, and tools for persistent computational workflows.</p>
 
 								<article class="project">
 									<h2 id="concept-guided-exploration">Concept-guided exploration under limited compute</h2>
@@ -73,6 +73,20 @@
 									<p class="subtitle">When pragmatic reasoning over an LLM reduces to a uniform speaker</p>
 									<p>A reproduction and analysis of the MDDial experiment in <a href="https://aclanthology.org/2025.emnlp-main.1145/">Collaborative Rational Speech Act</a> (EMNLP 2025), from the released outputs and a standalone implementation of the model equations. In this setting the CRSA speaker is uniform, which accounts for the reported dialog perplexity (15.362 = √(2·118)); a normalisation fix brings the RSA baseline to the same value (15.395 to 15.362). The reference-game conclusions of the paper are unchanged.</p>
 									<p class="entry-links"><a href="https://github.com/xiao98/crsa/tree/mddial-analysis/analysis" aria-label="Collaborative RSA analysis on GitHub">GitHub</a><a href="https://github.com/xiao98/crsa/blob/mddial-analysis/analysis/note/mddial_note.pdf" aria-label="Technical note on the Collaborative RSA MDDial experiment">Note</a></p>
+								</article>
+
+								<article class="project">
+									<h2 id="spencer-small-n">Spencer's discrepancy constant at small sizes</h2>
+									<p class="subtitle">Which matrix sizes can still improve the best known lower bound</p>
+									<p>For a matrix A with entries in [−1, 1], disc(A) is the smallest ‖Ax‖<sub>∞</sub> over sign vectors x, and the best known lower bound on Spencer's constant is 5/√8, from an 8×8 matrix. This work shows that no matrix of size n ≤ 12 does better. At n = 10 the optimum is exactly 5; the upper bound is formalised in Lean 4 with Mathlib (the finite lemmas use <code>native_decide</code>). At n = 11 the bound 5√(11/8) follows from a short hand lemma and an exhaustive search, reproduced by an independently written C program with a different symmetry reduction. Any improvement therefore needs n ≥ 13. The result was merged into the <a href="https://teorth.github.io/optimizationproblems/constants/10c.html">page for this constant</a> in Terence Tao's Optimization Constants in Mathematics repository. Produced with AI assistance and not refereed.</p>
+									<p class="entry-links"><a href="https://github.com/xiao98/spencer-small-n" aria-label="spencer-small-n on GitHub">GitHub</a><a href="https://github.com/teorth/optimizationproblems/pull/431" aria-label="Merged pull request to optimizationproblems">Pull request</a></p>
+								</article>
+
+								<article class="project">
+									<h2 id="pds-tuple-congruences">Congruences for k-tuples of partitions with designated summands</h2>
+									<p class="subtitle">A computer-assisted proof of two conjectures, and a 3-adic limit formula</p>
+									<p>A proof of Conjectures 6.3 and 6.4 of <a href="https://arxiv.org/abs/2611.05623">Yaqubi and Mirzavaziri</a>: six congruences modulo powers of 3 for the coefficients A<sub>k</sub>(n) of (f<sub>6</sub> / (f<sub>1</sub>f<sub>2</sub>f<sub>3</sub>))<sup>k</sup>, for example A<sub>6</sub>(12n + 10) ≡ 0 (mod 3<sup>5</sup>), where 3<sup>5</sup> is the exact power. The proof uses Radu's algorithm, which reduces each congruence to a finite check, done in exact arithmetic; a separate program confirms all six up to index 30,000. A second note shows that for k ≡ 2 (mod 4) the sequences A<sub>k</sub>(3<sup>j</sup>m) converge 3-adically and identifies the limit as a 3-adic Eisenstein series of weight −k. Produced with AI assistance and not refereed.</p>
+									<p class="entry-links"><a href="https://github.com/xiao98/pds-tuple-congruences" aria-label="pds-tuple-congruences on GitHub">GitHub</a><a href="https://doi.org/10.5281/zenodo.24621558" aria-label="Note proving the two conjectures, on Zenodo">Note</a><a href="https://doi.org/10.5281/zenodo.24624115" aria-label="Note on the 3-adic limit formula, on Zenodo">Limit formula</a></p>
 								</article>
 
 								<article class="project">
@@ -119,8 +133,8 @@
 
 								<article class="project">
 									<h2 id="open-source-contributions">Open-source contributions</h2>
-									<p class="subtitle">Pull requests to LLM-driven evolution, agent evaluation and RL training tools</p>
-									<p>Merged. OpenEvolve: failing on a missing configuration file (<a href="https://github.com/algorithmicsuperintelligence/openevolve/pull/619">#619</a>), UTF-8 for program sources and prompt templates (<a href="https://github.com/algorithmicsuperintelligence/openevolve/pull/618">#618</a>), and ignoring non-checkpoint directories when reporting the latest checkpoint (<a href="https://github.com/algorithmicsuperintelligence/openevolve/pull/617">#617</a>). ShinkaEvolve: UTF-8 for the novelty check and evaluator logs (<a href="https://github.com/SakanaAI/ShinkaEvolve/pull/241">#241</a>).</p>
+									<p class="subtitle">Pull requests to LLM-driven evolution, agent evaluation, RL training tools and a mathematics repository</p>
+									<p>Merged. Optimization Constants in Mathematics: no matrix of size n ≤ 12 improves the lower bound on Spencer's discrepancy constant (<a href="https://github.com/teorth/optimizationproblems/pull/431">#431</a>). OpenEvolve: failing on a missing configuration file (<a href="https://github.com/algorithmicsuperintelligence/openevolve/pull/619">#619</a>), UTF-8 for program sources and prompt templates (<a href="https://github.com/algorithmicsuperintelligence/openevolve/pull/618">#618</a>), and ignoring non-checkpoint directories when reporting the latest checkpoint (<a href="https://github.com/algorithmicsuperintelligence/openevolve/pull/617">#617</a>). ShinkaEvolve: UTF-8 for the novelty check and evaluator logs (<a href="https://github.com/SakanaAI/ShinkaEvolve/pull/241">#241</a>).</p>
 									<p>Under review. GEPA: calling every stop condition in a composite stopper (<a href="https://github.com/gepa-ai/gepa/pull/592">#592</a>). Meta Agents Research Environments: a configurable judge temperature (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/129">#129</a>), and reporting a failed judge call as an error instead of a failed task (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/130">#130</a>). AReaL: failing fast when an inference server dies after launch (<a href="https://github.com/areal-project/AReaL/pull/1983">#1983</a>). Harbor: model compatibility options for custom endpoints (<a href="https://github.com/harbor-framework/harbor/pull/4430">#4430</a>).</p>
 								</article>
 
