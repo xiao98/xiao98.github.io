@@ -60,7 +60,7 @@
 
 								<section>
 									<h2>Recent updates</h2>
-									<p>Currently working on <span class="pub-authors">(updated 29 November 2026)</span></p>
+									<p>Currently working on <span class="pub-authors">(updated 30 November 2026)</span></p>
 									<ul class="pubs">
 										<li>
 											<span class="pub-title">Feedback distillation for Lean theorem proving</span>
@@ -68,7 +68,7 @@
 										</li>
 										<li>
 											<span class="pub-title">Small cases of open problems in discrete mathematics</span>
-											<span class="pub-authors">After the result on Spencer's constant for n ≤ 12: searches for an improving matrix at n ≥ 13 (negative so far, and not proofs), and other small-case computations, each checked by an independently written second program. <a href="https://github.com/xiao98/spencer-small-n">Code</a>.</span>
+											<span class="pub-authors">After the result on Spencer's constant for n ≤ 12: searches for an improving matrix at n ≥ 13 (negative so far, and not proofs), and small cases of Erdős problems 506 and 531, each checked by an independently written second program. <a href="https://github.com/xiao98/spencer-small-n">Code</a>.</span>
 										</li>
 										<li>
 											<span class="pub-title">Coursework</span>
@@ -77,6 +77,9 @@
 									</ul>
 									<p>Recently</p>
 									<ul class="post-list">
+										<li><span class="post-date">30 Nov 2026</span><span>Fast-Sinkhorn-CUDA: synthetic benchmark numbers replaced by Tesla T4 measurements; a memory-coalesced column update makes the full solve 2.5–4× faster, 11× faster than a PyTorch baseline with the same precision and stopping rule (<a href="/projects/#fast-sinkhorn-cuda">summary</a>).</span></li>
+										<li><span class="post-date">30 Nov 2026</span><span>Erdős problem 506: corrected f(4) = 3 and recorded f(4..13) with exact witness configurations, merged into the erdosproblems database (<a href="https://github.com/teorth/erdosproblems/pull/573">#573</a>); the no-three-collinear variant is under review (<a href="https://github.com/teorth/erdosproblems/pull/581">#581</a>).</span></li>
+										<li><span class="post-date">30 Nov 2026</span><span>Erdős problem 531 (Folkman numbers): an independent reproduction of F(3) = 54 with a checked DRUP certificate, and colourings giving F(4) ≥ 276, weaker than the known F(4) ≥ 397 (<a href="/projects/#erdos531-folkman">summary</a>).</span></li>
 										<li><span class="post-date">29 Nov 2026</span><span>A result on Spencer's discrepancy constant was merged into Terence Tao's Optimization Constants in Mathematics (<a href="https://github.com/teorth/optimizationproblems/pull/431">#431</a>, <a href="/projects/#spencer-small-n">summary</a>).</span></li>
 										<li><span class="post-date">28 Nov 2026</span><span>Two notes on k-tuples of partitions with designated summands: a proof of two conjectures and a 3-adic limit formula (<a href="/projects/#pds-tuple-congruences">summary</a>).</span></li>
 										<li><span class="post-date">28 Nov 2026</span><span>Published experiments on where a model should restart after a failed Lean tactic, with raw outputs and verified proofs (<a href="https://github.com/xiao98/lean-proof-repair">code</a>).</span></li>
@@ -86,11 +89,15 @@
 										<li><span class="post-date">19 Nov 2026</span><span>PyTorch port of <a href="/projects/#diffusiongemma-repro">DiffusionGemma stage 1</a> at 135M scale.</span></li>
 										<li><span class="post-date">17 Nov 2026</span><span><a href="/projects/#gaia2-ask-or-act">Ask-or-act decisions on Gaia2</a>: experiment and note.</span></li>
 									</ul>
-									<p>Open-source contributions <span class="pub-authors">(status as of 29 November 2026)</span></p>
+									<p>Open-source contributions <span class="pub-authors">(status as of 30 November 2026)</span></p>
 									<ul class="pubs">
 										<li>
 											<span class="pub-title">Optimization Constants in Mathematics — Terence Tao's repository of best-known bounds</span>
 											<span class="pub-authors">One merged contribution to the page on <a href="https://teorth.github.io/optimizationproblems/constants/10c.html">Spencer's discrepancy constant</a>: no matrix of size n ≤ 12 beats the known lower bound 5/√8. The optimum at n = 10 is exactly 5, with the upper bound formalised in Lean 4; n = 11 is settled by an exhaustive search reproduced by two independent programs (<a href="https://github.com/teorth/optimizationproblems/pull/431">#431</a>, <a href="https://github.com/xiao98/spencer-small-n">code and proofs</a>).</span>
+										</li>
+										<li>
+											<span class="pub-title">Erdős Problems database — Terence Tao's companion repository to erdosproblems.com</span>
+											<span class="pub-authors">One merged contribution on <a href="https://www.erdosproblems.com/506">problem 506</a> (fewest circles determined by n points): corrected f(4) = 3 and recorded f(4), …, f(13) with explicit integer configurations counted in exact arithmetic (<a href="https://github.com/teorth/erdosproblems/pull/573">#573</a>). A follow-up records the no-three-collinear variant (<a href="https://github.com/teorth/erdosproblems/pull/581">#581</a>, Open).</span>
 										</li>
 										<li>
 											<span class="pub-title">OpenEvolve — evolutionary code search</span>
@@ -153,7 +160,7 @@
 										</li>
 										<li>
 											<span class="pub-title"><a href="/projects/#fast-sinkhorn-cuda">Fast-Sinkhorn-CUDA</a></span>
-											<span class="pub-authors">A native C++17/CUDA log-domain Sinkhorn solver with warp-level GPU reductions (12× faster than POT and 5.9× faster than GPU PyTorch at n = m = 8192 in 256 MB VRAM).</span> <span class="pub-links"><a href="https://github.com/xiao98/Fast-Sinkhorn-CUDA" aria-label="Code for Fast-Sinkhorn-CUDA">GitHub</a></span>
+											<span class="pub-authors">A native C++17/CUDA log-domain Sinkhorn solver with memory-coalesced kernels (48 ms at n = m = 8192 on a Tesla T4, 11× faster than a PyTorch baseline with the same precision and stopping rule).</span> <span class="pub-links"><a href="https://github.com/xiao98/Fast-Sinkhorn-CUDA" aria-label="Code for Fast-Sinkhorn-CUDA">GitHub</a></span>
 										</li>
 									</ul>
 									<p><a href="/projects/">All projects →</a></p>
