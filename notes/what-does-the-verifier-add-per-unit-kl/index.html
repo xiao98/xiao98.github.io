@@ -1,0 +1,228 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>What does the verifier add, per unit of KL? — Hao Xiao</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Per unit of KL on held-out prompts, plain policy gradient gains as much reward from majority-vote labels as from verifier labels. A regression-type step gains more: on a short-answer task that extra needs the verifier, and a test on GSM8K chain-of-thought answers, with its rule fixed beforehand, was inconclusive." />
+		<link rel="canonical" href="https://xiao98.github.io/notes/what-does-the-verifier-add-per-unit-kl/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Hao Xiao" />
+		<meta property="og:title" content="What does the verifier add, per unit of KL? — Hao Xiao" />
+		<meta property="og:description" content="Per unit of KL on held-out prompts, plain policy gradient gains as much reward from majority-vote labels as from verifier labels. A regression-type step gains more: on a short-answer task that extra needs the verifier, and a test on GSM8K chain-of-thought answers, with its rule fixed beforehand, was inconclusive." />
+		<meta property="og:url" content="https://xiao98.github.io/notes/what-does-the-verifier-add-per-unit-kl/" />
+		<meta name="twitter:card" content="summary" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<h1>What does the verifier add, per unit of KL?</h1>
+
+							<p>Published on 6 December 2026.</p>
+
+							<p>Replace the answer checker by a majority vote over the model's own answers, and reinforcement learning barely notices. That is the finding of <a href="https://arxiv.org/abs/2610.20898">Wrong Votes, Right Gradients</a> (Wilson, Huang and Huang, October 2026): on five models, the batch update computed from majority-vote labels points in the same direction as the one computed from verified labels. Their limitations section adds that they “measure cosines of raw gradients, whereas Adam’s preconditioner can reweight directions”.</p>
+
+							<p>I measured the same thing in a different currency, reward gained per unit of KL on prompts the update has not seen, and then asked whether an update that does reweight directions can tell the two label sources apart.</p>
+
+							<p>On a small short-answer task it can: a regression-type step gains 39% more than plain policy gradient, and only when it is given verifier labels. On GSM8K with chain-of-thought answers, in a test whose decision rule I wrote down beforehand, the outcome is inconclusive, and the gain I do see goes to both label sources alike.</p>
+
+							<h2>Scoring an update without training</h2>
+
+							<p>Let \(s=\nabla_\theta\log\pi_\theta(y\mid x)\) be the score of a sampled answer and \(A\) its advantage, the reward minus the mean reward of its prompt. For a small update \(u\), to first order,</p>
+
+							\[
+							\Delta J=\mathbb E\big[A\,(s\cdot u)\big],
+							\qquad
+							\mathrm{KL}=\tfrac12\,\mathbb E\big[(s\cdot u)^2\big],
+							\qquad
+							\text{gain per }\sqrt{2\,\mathrm{KL}}=\frac{\mathbb E[A\,(s\cdot u)]}{\sqrt{\mathbb E[(s\cdot u)^2]}}.
+							\]
+
+							<p>The last quantity does not depend on the step size. It is the covariance between the advantage and the change in log-probability that the update gives each answer, in units of that change's standard deviation (the compatible-function-approximation view of Sutton et al. and Kakade). I estimate it on held-out prompts.</p>
+
+							<p>To get exact scores cheaply, every linear layer receives an adapter \(W=W_0+P^\top ZQ\), where \(P\) and \(Q\) are fixed random projections and \(Z\) is a 16×16 matrix at zero. The gradient of an answer's log-probability with respect to all the \(Z\) is an exact score vector for this reparametrisation (43k to 54k dimensions here). Stack these vectors into \(S\), one row per answer. Each update below is a weighting \(\alpha\) of the rows, \(u=S^\top\alpha\), and its effect on a held-out answer is a product with the Gram matrix \(K=SS^\top\). Comparing update rules then needs no training run.</p>
+
+							<ul>
+								<li><strong>Plain policy gradient</strong>: \(\alpha=A\). GRPO also divides by the standard deviation of the group.</li>
+								<li><strong>Regression step</strong>: \(\alpha=(K+\lambda cI)^{-1}A\), with \(c\) the mean diagonal of \(K\). This is ridge regression of the advantages on the score vectors, a natural-gradient step computed in sample space. The idea is classical, and <a href="https://arxiv.org/abs/2512.23353">ISOPO</a> (Abrahamsen) proposes a closely related update for language models. I only measure it.</li>
+								<li><strong>Majority vote</strong>: the same two rules, with the advantage computed from “agrees with the most frequent answer of its group” instead of “is correct”. The evaluation always uses the true reward.</li>
+								<li><strong>Entropy minimisation</strong>: \(\alpha\) is the centred log-probability of the answer.</li>
+							</ul>
+
+							<p>Prompts are split into five folds. Directions are built from \(N\) answers of four folds and scored on the fifth.</p>
+
+							<h2>A short-answer task: only the regression step uses the verifier</h2>
+
+							<p>SmolLM2-135M-Instruct answers six kinds of one-line arithmetic questions (add, subtract, multiply, larger of two, successor, double) from a few-shot prompt, with at most five tokens sampled at temperature 1: 610 prompts × 8 answers. The mean reward is 0.215. The majority answer is right on 38 to 40% of prompts, depending on how ties are broken, and the two labels differ on 22% of answers.</p>
+
+							<p>With answers this short, the success probability of a prompt can be computed exactly, so the first-order numbers can be checked against a real step. Each direction is built from 1,024 answers, scaled to a predicted \(\sqrt{2\,\mathrm{KL}}=0.3\), and applied to the adapters. The table gives the change in exact success probability on 610 held-out prompts (0.214 before the step).</p>
+
+							<table>
+								<thead><tr><th>Update</th><th>Labels</th><th>Predicted gain</th><th>Measured gain (s.e.)</th><th>Measured KL</th></tr></thead>
+								<tbody>
+									<tr><td>Plain policy gradient</td><td>verifier</td><td>+0.0561</td><td>+0.0540 (0.0019)</td><td>0.0467</td></tr>
+									<tr><td>Plain policy gradient</td><td>majority vote</td><td>+0.0577</td><td>+0.0554 (0.0018)</td><td>0.0469</td></tr>
+									<tr><td>Regression step, \(\lambda=1\)</td><td>verifier</td><td>+0.0735</td><td><strong>+0.0750</strong> (0.0024)</td><td>0.0461</td></tr>
+									<tr><td>Regression step, \(\lambda=1\)</td><td>majority vote</td><td>+0.0570</td><td>+0.0540 (0.0023)</td><td>0.0445</td></tr>
+									<tr><td>Entropy minimisation</td><td>none</td><td>+0.0453</td><td>+0.0437 (0.0015)</td><td>0.0447</td></tr>
+								</tbody>
+							</table>
+
+							<p>The first-order predictions hold to about 5%, for the gain and for the KL (predicted 0.045). Plain policy gradient does as well with majority-vote labels as with the verifier. The regression step gains 39% more (paired difference +0.021, standard error 0.002), and only with verifier labels.</p>
+
+							<p>Where does the extra come from? Take the eigen-directions of the score covariance in order of variance, restrict the plain update to one band of them at a time, and measure the gain per \(\sqrt{2\,\mathrm{KL}}\) (×1000, batches of 3,904 answers):</p>
+
+							<div style="overflow-x: auto;">
+							<table>
+								<thead><tr><th>Directions (by variance)</th><th>1</th><th>2–4</th><th>5–16</th><th>17–64</th><th>65–256</th><th>257–1,024</th><th>1,025–3,904</th></tr></thead>
+								<tbody>
+									<tr><td>Share of variance</td><td>13%</td><td>23%</td><td>21%</td><td>20%</td><td>14%</td><td>8%</td><td>2%</td></tr>
+									<tr><td>Verifier labels</td><td>121</td><td>98</td><td>120</td><td>106</td><td>104</td><td>79</td><td>51</td></tr>
+									<tr><td>Majority-vote labels</td><td>121</td><td>102</td><td>115</td><td>55</td><td>40</td><td>9</td><td>0</td></tr>
+								</tbody>
+							</table>
+							</div>
+
+							<p>In the 16 directions of highest variance, the majority vote carries the same information about correctness as the verifier. Below them the verifier still has signal and the majority vote has less and less. Plain policy gradient weights directions in proportion to their variance, so it mostly uses the top block, where the two label sources agree. The regression step reweights and reaches the rest.</p>
+
+							<p>Three reservations already at this stage. The advantage of the regression step grows with batch size (1.04, 1.17, 1.30 and 1.41 times the best plain baseline at 64, 256, 1,024 and 3,904 answers) and stays short of the factor of two I had set beforehand as the bar for calling it a better <em>method</em>. The majority vote is not left with nothing: at its best strength (\(\lambda=10\)) the regression step gains 4 to 10% with majority-vote labels at 256 to 3,904 answers, against 16 to 43% with verifier labels. And the extra gain is specific to the kinds of question present in the batch: on a kind held out entirely, plain policy gradient keeps 92% of its gain (179 against 193), while the regression step falls slightly below it (171).</p>
+
+							<h2>The test on GSM8K</h2>
+
+							<p>Before generating the chain-of-thought data, I fixed the setup, four statistics and a decision rule. Qwen2.5-0.5B-Instruct solves the first 200 training problems of GSM8K at temperature 1, with 8 answers per problem, at most 200 new tokens, and exact match of the final number as reward. Two discarded trial runs, on 10 and 12 problems, led to one change, a worked example in the prompt: without it, 46% of the answers hit the token cap.</p>
+
+							<p>The mean reward is 0.269, answers average 130 tokens, and 24% still hit the cap. The majority answer is right on 48.5% of prompts, and the two labels differ on 12.1% of answers.</p>
+
+							<p>Each arm is compared with its own best plain baseline (policy gradient with or without length-normalised scores, and GRPO in the verifier arm), and the regression strength \(\lambda\) is chosen inside each batch by leave-one-prompt-out cross-validation on the labels that arm is allowed to see. Batches hold 1,280 answers; intervals are 95% bootstrap intervals over held-out prompts.</p>
+
+							<table>
+								<thead><tr><th>Statistic</th><th>Result</th><th>Bar set beforehand</th></tr></thead>
+								<tbody>
+									<tr><td>Regression step / best baseline, verifier labels</td><td>1.14 [0.87, 1.55]</td><td>≥ 1.25, lower bound ≥ 1.10</td></tr>
+									<tr><td>Regression step / best baseline, majority-vote labels</td><td>1.00 [0.83, 1.23]</td><td></td></tr>
+									<tr><td>Difference of the two</td><td>0.13 [−0.06, 0.37]</td><td>≥ 0.15, lower bound &gt; 0</td></tr>
+									<tr><td>Best majority-vote baseline / best verifier baseline</td><td>1.10 [0.95, 1.32]</td><td>≥ 0.85</td></tr>
+								</tbody>
+							</table>
+
+							<p>The rule also said to drop the idea if the first ratio was at most 1.05. It is neither that nor a pass: by the rule, the outcome is <strong>inconclusive</strong>.</p>
+
+							<p>Plain policy gradient again gains the same from both label sources, at every batch size: 23.5, 38.1, 55.5 and 57.4 (×1000) with verifier labels at 64, 256, 1,024 and 1,280 answers, and 25.9, 40.7, 55.8 and 57.4 with majority-vote labels.</p>
+
+							<p>The difference fixed beforehand mixes two things, because each arm has its own baseline and its own tuned strength. The next table, made after seeing the data, gives both arms the same strength and compares each with plain policy gradient on the same labels (ratios at 1,280 answers):</p>
+
+							<table>
+								<thead><tr><th>\(\lambda\)</th><th>Verifier labels</th><th>Majority-vote labels</th><th>Difference</th></tr></thead>
+								<tbody>
+									<tr><td>0.001</td><td>1.17 [0.86, 1.67]</td><td>1.02 [0.70, 1.51]</td><td>0.16 [−0.06, 0.38]</td></tr>
+									<tr><td>0.01</td><td>1.18 [0.87, 1.67]</td><td>1.03 [0.71, 1.50]</td><td>0.15 [−0.06, 0.38]</td></tr>
+									<tr><td>0.1</td><td>1.19 [0.89, 1.64]</td><td>1.07 [0.78, 1.51]</td><td>0.12 [−0.07, 0.33]</td></tr>
+									<tr><td>1</td><td>1.21 [0.97, 1.59]</td><td>1.18 [0.94, 1.52]</td><td>0.04 [−0.12, 0.20]</td></tr>
+									<tr><td>10</td><td>1.17 [1.03, 1.37]</td><td>1.15 [1.03, 1.32]</td><td>0.02 [−0.06, 0.11]</td></tr>
+									<tr><td>100</td><td>1.04 [1.01, 1.08]</td><td>1.03 [1.01, 1.07]</td><td>0.01 [−0.01, 0.03]</td></tr>
+								</tbody>
+							</table>
+
+							<p>At the strengths where the regression step does best (\(\lambda=1\) and \(10\)), it gains 15 to 21% over plain policy gradient with either label source, and at \(\lambda=10\) both intervals exclude no gain. With weak regularisation the verifier arm keeps its gain and the majority-vote arm loses it (1.17 against 1.02 at \(\lambda=0.001\)), but the interval on that difference includes zero. These are six looks at one data set, none of them fixed in advance.</p>
+
+							<p>The same band analysis as above, at 1,280 answers:</p>
+
+							<div style="overflow-x: auto;">
+							<table>
+								<thead><tr><th>Directions (by variance)</th><th>1</th><th>2–4</th><th>5–16</th><th>17–64</th><th>65–256</th><th>257–1,024</th><th>1,025–1,280</th></tr></thead>
+								<tbody>
+									<tr><td>Share of variance</td><td>3%</td><td>5%</td><td>12%</td><td>17%</td><td>26%</td><td>34%</td><td>3%</td></tr>
+									<tr><td>Verifier labels</td><td>25</td><td>30</td><td>33</td><td>38</td><td>26</td><td>38</td><td>30</td></tr>
+									<tr><td>Majority-vote labels</td><td>25</td><td>29</td><td>36</td><td>32</td><td>28</td><td>30</td><td>17</td></tr>
+								</tbody>
+							</table>
+							</div>
+
+							<p>Here the signal is spread over the whole spectrum for both label sources. The majority vote is lower mainly in the two lowest-variance bands; I have no intervals for these per-band numbers.</p>
+
+							<h2>What differs between the two tasks</h2>
+
+							<p>Wilson et al. give a criterion for when a vote can stand in for the verifier: “Error coherence, not error rate, determines when self-generated labels can stand in for verification.” I measured both on my two data sets, in adapter score space.</p>
+
+							<table>
+								<thead><tr><th></th><th>Short-answer task</th><th>GSM8K</th></tr></thead>
+								<tbody>
+									<tr><td>Answers on which the two labels differ</td><td>22%</td><td>12%</td></tr>
+									<tr><td>Prompts whose majority answer is right</td><td>38%</td><td>48.5%</td></tr>
+									<tr><td>Answers sharing the majority answer when it is wrong (of 8)</td><td>2.1</td><td>1.4</td></tr>
+									<tr><td>Cosine between the majority-vote update and the verifier update</td><td>0.969 [0.950, 0.985]</td><td>0.951 [0.784, 1.156]</td></tr>
+									<tr><td>Alignment across prompts (×1000): errors of the vote</td><td>7.9</td><td>3.5</td></tr>
+									<tr><td>Alignment across prompts (×1000): random flips at the same rate</td><td>21.1</td><td>1.1</td></tr>
+									<tr><td>Alignment across prompts (×1000): verifier updates</td><td>155</td><td>6.3</td></tr>
+									<tr><td>Share of score variance in the top 16 directions</td><td>57%</td><td>20%</td></tr>
+								</tbody>
+							</table>
+
+							<p>The cosine is between the expected updates under the two label sources, estimated from pairs of different prompts so that the noise of each prompt's own sample cancels, in the spirit of their disattenuated cosine. The alignment is the mean cosine between the vectors of two different prompts: the error the vote makes on a prompt (its update minus the verifier's), the same for labels flipped at random at the vote's error rate, and the verifier's update itself.</p>
+
+							<p>By their criterion neither task looks like a failure case. The vote's update points the way the verifier's does, and on both tasks the vote's errors are less aligned across prompts than the verifier's own updates. On the short-answer task they are also less aligned than random flips; on GSM8K slightly more. This agrees with what plain policy gradient shows above. <strong>Coherence is therefore not what separates my two tasks</strong>, and I had expected it to be.</p>
+
+							<p>What follows is my reading, from two tasks that differ in several ways at once. Neither point is tested here.</p>
+
+							<ul>
+								<li>A regression step fits the labels it is given, more closely as \(\lambda\) decreases, where plain policy gradient only averages them over prompts. Errors specific to one prompt cancel in the average and are reproduced by the fit, so for such a step the error rate matters again. The vote is wrong more often on the short-answer task, and in a more committed way: a wrong majority answer is shared by 2.1 of the 8 answers on average, against 1.4 on GSM8K, where a wrong “majority” is mostly one of eight different answers.</li>
+								<li>The score spectrum is concentrated on the short-answer task and flat on GSM8K. With a flat spectrum and 1,280 answers, the reweighting that distinguishes a regression step from plain policy gradient has less to work with, and what it does reach are directions where the vote is as informative as the verifier.</li>
+							</ul>
+
+							<h2>Smaller observations</h2>
+
+							<ul>
+								<li>Dividing advantages by the group's standard deviation, as GRPO does, changes nothing in gain per unit of KL in either setting (188 against 188, and 56.5 against 57.4).</li>
+								<li>Removing the highest-variance direction from the plain update costs 15 to 22% on the short-answer task and nothing on GSM8K (57.2 against 57.4).</li>
+								<li>On the short-answer task, plain policy gradient is almost as good with 64 answers as with 3,904 (170 against 188). On GSM8K it is still improving at 1,280 (23.5 to 57.4): with chain-of-thought answers, the update direction is noise-limited at batch sizes where short answers are not.</li>
+								<li>Entropy minimisation alone reaches 81% of the gain of plain policy gradient on the short-answer task and 60% on GSM8K.</li>
+							</ul>
+
+							<h2>Limits</h2>
+
+							<ul>
+								<li>Two small models (135M and 0.5B parameters), one task each, one sampling seed.</li>
+								<li>The GSM8K test has 200 prompts and wide intervals. I had planned one extension to 400 prompts in case of an inconclusive outcome and did not run it: with the two label sources indistinguishable at the strengths that work best, I judged a pass unlikely. That is a departure from the plan, and it can only forgo a positive verdict.</li>
+								<li>The decision rule was written in a dated private file, not registered publicly.</li>
+								<li>These are single first-order steps from the base model, in a random adapter subspace. The check against a real step exists only for the short-answer task. Nothing here says how the two label sources separate along a training run; Wilson et al. report that training on verified labels still ends ahead on held-out majority accuracy.</li>
+								<li>The band analyses, the table of strengths and the comparison of the two tasks were made after seeing data.</li>
+								<li>Ties in the majority vote go to the first answer of the group, except in the real-step table, where they were broken at random (majority right on 40% of prompts in that run).</li>
+								<li>On GSM8K, an answer that hits the token cap without a final number scores zero under both label sources.</li>
+								<li>The scripts and the text of the decision rule are not public yet.</li>
+							</ul>
+
+							<h2>Takeaway</h2>
+
+							<p>Per unit of KL on held-out prompts, plain policy gradient gains the same reward from majority-vote labels as from a verifier, on both tasks. A regression step gains more than plain policy gradient on both. <strong>On the short-answer task most of that extra needs the verifier; on GSM8K at 1,280 answers it does not.</strong> Whether a verifier-specific part appears on chain-of-thought answers at larger batches is open: the test I fixed beforehand was inconclusive, and what would settle it is the same measurement on batches several times larger.</p>
+
+							<p>Related: <a href="/notes/grpo-one-rollout-search-r1/">Why does GRPO with one rollout work at all?</a></p>
+
+							<div id="comments"></div>
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="/assets/js/site.js"></script>
+			<script src="/assets/js/comments.js"></script>
+			<script src="/assets/js/jquery.min.js"></script>
+			<script src="/assets/js/browser.min.js"></script>
+			<script src="/assets/js/breakpoints.min.js"></script>
+			<script src="/assets/js/util.js"></script>
+			<script src="/assets/js/main.js"></script>
+
+	</body>
+</html>
