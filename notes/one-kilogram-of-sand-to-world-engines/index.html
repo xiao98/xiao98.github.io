@@ -1,0 +1,235 @@
+<!DOCTYPE HTML>
+<!--
+	Template for a new note: copy to notes/<slug>/index.html, replace From &quot;One Kilogram of Sand&quot; to World Engines: A Century-Long Panorama of Probability Distributions, A journey through probability distributions, statistical physics, measure theory, optimal transport, quantitative finance, generative AI, and multi-agent systems., one-kilogram-of-sand-to-world-engines, DATE and the text,
+	then add a line to POSTS in assets/js/posts.js (it feeds the Notes page and the home page)
+	and a <url> line to sitemap.xml.
+
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>From &quot;One Kilogram of Sand&quot; to World Engines: A Century-Long Panorama of Probability Distributions — Hao Xiao</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="A journey through probability distributions, statistical physics, measure theory, optimal transport, quantitative finance, generative AI, and multi-agent systems." />
+		<link rel="canonical" href="https://xiao98.github.io/notes/one-kilogram-of-sand-to-world-engines/" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Hao Xiao" />
+		<meta property="og:title" content="From &quot;One Kilogram of Sand&quot; to World Engines: A Century-Long Panorama of Probability Distributions — Hao Xiao" />
+		<meta property="og:description" content="A journey through probability distributions, statistical physics, measure theory, optimal transport, quantitative finance, generative AI, and multi-agent systems." />
+		<meta property="og:url" content="https://xiao98.github.io/notes/one-kilogram-of-sand-to-world-engines/" />
+		<meta name="twitter:card" content="summary" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<h1>From &quot;One Kilogram of Sand&quot; to World Engines: A Century-Long Panorama of Probability Distributions</h1>
+
+							<p>Published on 7 December 2026.</p>
+
+							<p>Most of us first encounter the bell curve of the normal distribution in high school or college. Step just slightly beyond it, however, and you are hit by a barrage of seemingly disconnected jargon: Langevin dynamics, the Fokker-Planck equation, the Principle of Maximum Entropy, the Boltzmann distribution, Schwartz distributions, Sobolev spaces, optimal transport, option volatility skew, diffusion models, Flow Matching, unified multimodal VLMs, and multi-agent swarms.</p>
+
+<p>Spanning probability theory, statistical physics, partial differential equations, quantitative finance, and frontier AI, these concepts often feel hopelessly fragmented. Strip away the intimidating terminology, though, and this entire century-long intellectual arc revolves around <strong>one remarkably simple physical picture</strong>:</p>
+
+<blockquote><p><strong>Pour 1 kilogram of sand onto the number line. A distribution is simply the shape that pile of sand settles into—it specifies how much weight each possible outcome carries in a random system.</strong></p></blockquote>
+
+<p>This essay follows that single kilogram of sand to connect a century of mathematical breakthroughs, Wall Street's high-stakes stress tests, and the cutting-edge architectures of modern generative AI into one coherent map.</p>
+
+<hr />
+
+<h2>1. Where Does the Sandpile Come From? Two Paths and One Dividing Line</h2>
+
+<p>You cannot touch a &quot;normal distribution&quot; in the physical world, any more than you can touch the number &quot;3.&quot; In reality, a distribution's physical embodiment is the <strong>collective fingerprint left behind by an underlying generative mechanism</strong> running over and over again. In mathematics, it is a <strong>probability measure</strong> that weighs regions of space. In engineering, it is a <strong>biased sampling machine</strong>.</p>
+
+<p>So how do we determine what shape this kilogram of sand will ultimately take? Science has developed <strong>two diametrically opposed paths</strong>.</p>
+
+<p>Picture pouring 1,000 elastic marbles into a large bowl sitting on a vibrating table, and turning the motor on.</p>
+
+<h3>Path 1: The Process School (Microscopic Dynamics Chain) — Tracking Every Move</h3>
+
+<p>This school works bottom-up, faithfully tracking local cause and effect through time:</p>
+
+<ol>
+
+<li><strong>Underlying Forces:</strong> The shape of the bowl is a <strong>potential well</strong>—not necessarily literal gravity, but any negative-feedback restoring mechanism where the further a system drifts, the harder it gets pulled back. The table's shaking is <strong>random noise</strong>. Remove the bowl, and the marbles undergo free Brownian motion, drifting aimlessly into infinity without ever settling into a stable distribution.</li>
+
+<li><strong>The Individual Script (Langevin Dynamics):</strong> Writing the exact rule for a single marble's next move—<em>slide slightly toward the bottom + get kicked randomly by the table</em>—gives us the microscopic dynamical rule.</li>
+
+<li><strong>The Macroscopic Lens (The Fokker-Planck Equation):</strong> Tracking 1,000 individual jagged paths is maddening. Stepping back, we instead write a bookkeeping equation for the entire cloud of marbles: how dense is the bottom right now, how sparse is the rim, and how does the overall density flow over time?</li>
+
+<li><strong>The Final Freeze (Stationary Distribution):</strong> Shake the table long enough and something remarkable happens. Zoom in, and every marble is still frantically bouncing; zoom out, and the big picture freezes—70% at the bottom, 25% on the slopes, 5% near the rim. Microscopic chaos paired with macroscopic stillness is <strong>equilibrium</strong>, and the frozen shape it leaves behind is the <strong>stationary distribution</strong>.</li>
+
+</ol>
+
+<h3>Path 2: The Inference School (Macroscopic Information Constraints Chain) — Skipping the Process</h3>
+
+<p>This school works top-down. It deliberately ignores how marbles collide and looks only at the hard macroscopic facts written on a ledger (<strong>information constraints</strong>):</p>
+
+<ul>
+
+<li><strong>Support Boundaries:</strong> The allowed territory for outcomes (lifespans cannot be negative; test scores lie between 0 and 100—though for mathematical convenience, variables with vanishingly tiny tail probabilities are often modeled as unbounded).</li>
+
+<li><strong>Macroscopic Moment Constraints:</strong> Fixed aggregate invariants, such as the overall mean, variance, or average energy.</li>
+
+</ul>
+
+<p>Next, these constraints are fed into the <strong>Principle of Maximum Entropy</strong>. Far from being a mystical law governing the cosmos, it is simply a disciplined rule of rational inference: <strong>when information is incomplete, never smuggle in unverified assumptions.</strong> Among all sandpiles that satisfy your known constraints, choose the flattest, most spread-out one that preserves maximum uncertainty. Solving this constrained variational problem once with Lagrange multipliers yields a universal exponential-family template, \(p^*(x) = \frac{1}{Z}\exp(\sum \lambda_i f_i(x))\):</p>
+
+<ul>
+
+<li>Know only that values lie in \([a, b]\) \(\to\) it flattens into the <strong>Uniform distribution</strong>.</li>
+
+<li>Know only that values are non-negative \([0, +\infty)\) with a fixed average \(\to\) it becomes the <strong>Exponential distribution</strong> (which in statistical physics is the <strong>Boltzmann distribution</strong>).</li>
+
+<li>Allow the entire real line and fix only the mean and variance \(\to\) it locks into the <strong>Normal (Gaussian) distribution</strong>.</li>
+
+</ul>
+
+<h3>Where the Two Paths Converge—and Where They Split</h3>
+
+<div class="table-wrapper"><table><thead><tr><th>Dimension</th><th>Path 1: Microscopic Dynamics Chain</th><th>Path 2: Macroscopic Information Constraints</th></tr></thead><tbody><tr><td><strong>Direction</strong></td><td>Bottom-up (local evolution rules \(\to\) macroscopic shape)</td><td>Top-down (macroscopic limits \(\to\) least-biased shape)</td></tr><tr><td><strong>Core Engine</strong></td><td>Langevin dynamics \(\to\) Fokker-Planck equation</td><td>Support + moment constraints \(\to\) Maximum Entropy</td></tr><tr><td><strong>At Equilibrium</strong></td><td>Evolves over time into the stationary distribution</td><td>Directly yields Boltzmann / Normal distributions (<strong>the two paths coincide</strong>)</td></tr><tr><td><strong>Out of Equilibrium</strong></td><td>Must rely on explicit dynamics or data-driven approximation</td><td>Simple Maximum Entropy shortcuts <strong>break down</strong></td></tr></tbody></table></div>
+
+<p>Whenever a system has a confining &quot;bowl,&quot; no sustained external disruption, and enough time to mix (<strong>equilibrium</strong>), both paths land on the exact same answer. The intuition is disarmingly simple: <strong>ceaseless microscopic random collisions act as an automatic card shuffler, quietly executing Maximum Entropy behind the scenes.</strong> (Crucially, do not conflate the two layers: the Fokker-Planck equation is the <em>projector running the entire movie</em>; the Boltzmann distribution is merely the <em>final still frame</em> once the movie reaches calm.)</p>
+
+<p>Yet living organisms, flowing atmospheres, and active financial markets almost all live in <strong>non-equilibrium</strong>—either still mid-evolution, continuously pumped with external energy, or governed by <strong>Matthew-effect positive feedback</strong> (&quot;the hotter it gets, the more attention it attracts; the harder it drops, the more panic selling triggers&quot;), which flips the bowl upside down into a slippery slide. Once a system leaves equilibrium, clean Maximum Entropy shortcuts fail, and we must return to dynamical rules and mathematical modeling to approximate messy reality.</p>
+
+<hr />
+
+<h2>2. A Century of Mathematical Upgrades: When &quot;Distributions&quot; Became the New Atoms</h2>
+
+<p>Zooming out across mathematical history, the past century witnessed a ground-up reconstruction of the discipline's foundations. Mathematicians upgraded the basic atoms of the universe from Newton's <strong>isolated points and smooth curves</strong> to <strong>masses of probability (distributions)</strong>.</p>
+
+<ol>
+
+<li><strong>Upgrade 1: Measure Theory (From &quot;Curve Height&quot; to &quot;Weighing Machines&quot;)</strong><p>Pile all 1 kilogram of sand onto a single needle tip at \(x = 0\) (a point charge or a deterministic event). Classical calculus crashes—width is zero, height is infinite. Early 20th-century measure theory abandoned asking &quot;how tall is the curve at point \(x\)?&quot; and instead built a weighing machine—a <strong>measure \(\mu\)</strong>—that takes any region and outputs how many grams of sand lie inside. Discrete bars, smooth hills, needle spikes, and fractal dust were finally unified as a single mathematical object.</p></li>
+
+<li><strong>Upgrade 2: Schwartz Distributions and Sobolev Spaces (Breaking the Tyranny of Smoothness)</strong><p>How do you take the derivative of a shockwave, a step function, or a Dirac \(\delta\) spike where no tangent line exists? Laurent Schwartz flipped the problem on its head via duality. Instead of evaluating an object pointwise, we characterize it by its weighted average \(\langle T, \varphi \rangle\) against every infinitely smooth, compactly supported weighting window \(\varphi\) (<strong>test function</strong>). Using integration by parts—where boundary terms vanish because \(\varphi\) is strictly zero outside a finite region—we legally shift the derivative onto the infinitely smooth window:</p><div>\[\langle T', \varphi \rangle := -\langle T, \varphi' \rangle\]</div><p>This gave birth to <strong>weak solution theory</strong> for partial differential equations, relaxing rigid &quot;pointwise equality&quot; into physically equivalent &quot;equal weighted averages under every smooth window.&quot; To give rough weak solutions a proper home—allowing corners and creases while plugging the limit &quot;holes&quot; of classical smooth spaces—mathematicians custom-built <strong>Sobolev spaces</strong>, collecting functions whose own energy and weak-derivative energy remain finite.</p></li>
+
+<li><strong>Upgrade 3: The Infinite-Dimensional Space \(\mathcal{P}(\Omega)\) and Otto Calculus</strong><p>In modern mathematics, a &quot;space&quot; is simply <strong>a basket of objects equipped with a set of measurement rules</strong>. Placing every conceivable probability distribution into the infinite-dimensional space \(\mathcal{P}(\Omega)\) transforms our perspective: <strong>an entire sandpile is no longer a collection of things—it is a single &quot;point&quot; in a higher geometric universe.</strong></p><p>Equipping this space with the minimum physical work required to shovel Sandpile A into Sandpile B gives us <strong>Optimal Transport and Wasserstein geometry</strong>. Even when two sandpiles have zero overlap—where information theory's KL divergence blows up to infinity—the Wasserstein distance and transport direction remain smooth and well-defined.</p><p>In 2001, <strong>Otto Calculus</strong> delivered the grand unification: inside Wasserstein space, the microscopic <strong>Fokker-Planck equation</strong> is literally <strong>gradient descent on Free Energy (average potential energy minus temperature times entropy)</strong>. Dynamics and information theory merged into one geometric whole.</p></li>
+
+</ol>
+
+<hr />
+
+<h2>3. Wall Street's Brutal Stress Test: Shattering the Equilibrium Illusion</h2>
+
+<p>Financial markets are the bloodiest real-world proving ground for the divide between equilibrium and non-equilibrium.</p>
+
+<p>Classical finance (such as Black-Scholes option pricing) placed a stark Maximum Entropy bet: assume daily returns have a fixed mean and constant variance \(\to\) returns must be <strong>Normal</strong>, and compounded asset prices must be <strong>Lognormal</strong>. Hidden inside was a fatal fiction: <strong>it welded the vibrating table's motor to a single fixed speed.</strong></p>
+
+<p>Real markets masquerade as calm equilibrium 90% of the time, lulling institutions into piling on leverage. The moment a drop breaches critical thresholds, margin calls, synchronized stop-losses, and fleeing market makers flip the stabilizing &quot;buy-low, sell-high&quot; bowl upside down into a positive-feedback slide—unleashing <strong>leptokurtic fat tails</strong> where catastrophic crashes strike hundreds of times more often than a Gaussian bell curve permits.</p>
+
+<p>To capture those lethal tails, quantitative finance went back to Path 1 and bolted two upgrades onto the microscopic script:</p>
+
+<ul>
+
+<li><strong>Stochastic Volatility Models (e.g., Heston):</strong> Put the motor's speed \(v_t\) itself into a <em>second</em> mean-reverting potential well, and tether it to price via a negative correlation rod (\(\rho \lt 0\))—<strong>the harder prices fall, the faster the motor spins.</strong> Mixing calm low-gear bell curves with panicked high-gear flat pancakes naturally generates sharp peaks, fat tails, left skew, and <strong>volatility clustering</strong>.</li>
+
+<li><strong>Jump-Diffusion Models (e.g., Merton):</strong> Alongside continuous shaking, hang a Poisson-triggered random sledgehammer (\(J\,dN_t\)) over the price path to capture overnight earnings disasters and sudden black-swan price gaps.</li>
+
+</ul>
+
+<p>Both mechanisms show up like an X-ray in the options market's <strong>Volatility Smile and Skew</strong>. If markets truly obeyed a normal distribution, inverting option prices across different strike prices at the same maturity would yield a flat horizontal line of implied volatility. Instead, equity markets draw a lopsided <strong>left-high, right-low smirk</strong>: stochastic volatility sculpts the medium- and long-term slope, while the looming threat of a downward jump sledgehammer pulls short-dated crash insurance into a steep cliff.</p>
+
+<p>Wall Street's most elegant feat closes the loop entirely by <strong>reversing the direction</strong>: instead of assuming a model, traders extract the market's implied sandpile straight from live option quotes. Buying 1 call at strike 99, selling 2 calls at 100, and buying 1 call at 101 creates a <strong>Long Call Butterfly</strong>—a pinpoint lottery ticket paying out only if the stock lands right around 100, and zero everywhere else. Its market price directly reflects the market's probability mass at that price. Letting the strike spacing shrink to zero yields the celebrated <strong>Breeden-Litzenberger formula</strong>:</p>
+
+<div>\[q(K) = e^{rT}\frac{\partial^2 C(K)}{\partial K^2}\]</div>
+
+<p>Take the second derivative of option prices with respect to strike, and the future distribution pops right out. One crucial catch remains: what you extract is not the objective historical distribution \(\mathbb{P}\), but the <strong>risk-neutral distribution \(\mathbb{Q}\)</strong>, weighted by human pain during crashes. The extra thickness on \(\mathbb{Q}\)'s left tail is the panic insurance premium buyers willingly pay for protection.</p>
+
+<hr />
+
+<h2>4. AI's Ultimate Transport Engine: From Diffusion to Flow Matching, and Merging with VLMs</h2>
+
+<p>If classical finance mistook a wild non-equilibrium market for equilibrium, modern generative AI did the exact opposite: <strong>it turned equilibrium into a launchpad.</strong></p>
+
+<p>Natural images, video, and 3D protein structures live on unimaginably tangled non-equilibrium distributions that no human could ever write down analytically. AI solved this with two generations of distribution-transport engines:</p>
+
+<ol>
+
+<li><strong>Diffusion Models:</strong> Use forward random dynamics to gently melt real data into the cleanest, easiest-to-sample equilibrium we know—standard Gaussian white noise. Then train a neural network to learn the reverse restoring slope (the score function) that pulls structure back out of static.</li>
+
+<li><strong>Flow Matching (Rectified Flow):</strong> Diffusion's stochastic paths curve wildly, demanding dozens or hundreds of sampling steps. Flow Matching replaces noisy diffusion with a deterministic velocity field (an ODE \(\frac{dx_t}{dt} = v_\theta(x_t, t)\) governed by the continuity equation) via a razor-sharp mathematical trick called <strong>Conditional Flow Matching (CFM)</strong>. Even though the true global velocity field is intractable, we simply pair random samples \((x_0, x_1)\) with straight-line interpolations \(x_t = (1-t)x_0 + t x_1\) and train a network by least squares to regress their constant velocity \(x_1 - x_0\). The unique \(L^2\) optimum—the conditional expectation—strictly satisfies the global continuity equation in the weak sense.<p>On the first pass, ODE trajectories automatically bend and &quot;rewire&quot; to avoid crossing each other; one additional <strong>Reflow</strong> pass or mini-batch optimal-transport pairing straightens those trajectories into near-geodesics in Wasserstein space, slashing sampling steps dramatically.</p></li>
+
+</ol>
+
+<p>By 2025–2026, distribution transport has pushed even further: <strong>MeanFlow</strong> learns average velocities across time intervals to enable one-step generation; <strong>Discrete Diffusion and Discrete Flow Matching</strong> swap continuous derivatives for continuous-time Markov chain (CTMC) transition rate matrices, powering 1,000+ token/sec parallel diffusion LLMs and biological sequence design; and theorists have even turned the lens inward, modeling Transformer self-attention itself as <strong>interacting measure flows</strong> on a high-dimensional sphere.</p>
+
+<h3>The Commercial Iron Law—and Will VLMs Replace Flow Matching?</h3>
+
+<p>Survey real-world deployment across industries as of late 2026, and one cold commercial iron law stands out: <strong>whether distribution transport achieves mass adoption depends entirely on an industry's tolerance for probabilistic error.</strong></p>
+
+<ul>
+
+<li>In <strong>digital media</strong> (image, video, audio), <strong>ensemble weather forecasting</strong>, and <strong>early-stage drug screening</strong>, it is already commercial infrastructure or standard R&amp;D tooling.</li>
+
+<li>In <strong>embodied robotics and zero-tolerance industrial control</strong>, it remains bottlenecked by latency, long-tail safety liability, and open-world success rates, still far from replacing deterministic control laws on factory floors.</li>
+
+</ul>
+
+<p>As for the fear that <em>VLMs will replace Flow Matching</em>—that rests on a category error. <strong>What is disappearing are standalone, &quot;brainless&quot; image generators; Flow Matching itself is not being replaced, but rather grafted directly into VLMs as their continuous output organ.</strong> Purely discrete autoregressive VLMs hit three hard walls when forced to chop up continuous physics: quantization ceilings, serial memory-bandwidth bottlenecks during decoding, and a mismatch between 1D causal order and smooth high-dimensional geometry.</p>
+
+<p>Consequently, unified multimodal frontier models have converged on a <strong>&quot;System 2 discrete autoregressive brain + System 1 continuous Flow Matching limbs&quot;</strong> architecture:</p>
+
+<ul>
+
+<li><strong>Transfusion:</strong> A single shared-weight Transformer using a hybrid attention mask (globally causal, locally bidirectional within each image), toggling between text cross-entropy and continuous diffusion/flow via <code>BOI</code>/<code>EOI</code> tokens.</li>
+
+<li><strong>BAGEL (Mixture-of-Transformers):</strong> To cure representation conflict (understanding wants abstract semantics; generation demands pixel fidelity) and gradient interference, it splits inputs into dual visual encoders and divides internal QKV/FFN parameters into dedicated Understanding and Generation experts, fusing them cleanly through shared <strong>multimodal self-attention</strong>.</li>
+
+<li><strong>NextStep-1:</strong> Preserves a 100% native causal mask to stay fully compatible with standard LLM inference stacks, attaching a lightweight Flow Matching Head at the tail to decode continuous patches token-by-token.</li>
+
+</ul>
+
+<p>This hybrid paradigm—discrete symbolic skeleton paired with continuous distributional flesh—now extends far beyond robotics into <strong>real-time conversational speech</strong> (such as CosyVoice's causal LLM + chunk-aware flow matching), <strong>synthesizable 3D drug design</strong>, <strong>stochastic world models</strong>, <strong>parametric industrial CAD/CAE</strong>, and <strong>quantitative finance</strong>.</p>
+
+<hr />
+
+<h2>5. Endgame Horizon: When Distribution Flows Meet Multi-Agent Swarms</h2>
+
+<p>Returning one final time to quantitative finance reveals perhaps the most compelling convergence of the entire journey.</p>
+
+<p>In frontier quant engineering, discrete conditioning paired with Flow Matching is already powering <strong>counterfactual Limit Order Book simulators (<code>FlowLOB</code>)</strong>, <strong>arbitrage-free implied volatility surface generators</strong>, and <strong>direct text-to-multi-asset fat-tail models</strong> (typically deployed as &quot;offline simulation brains + online one-step distilled executors&quot; to respect microsecond trading latencies).</p>
+
+<p>Yet pure Flow Matching still hits a classic economic wall in live markets: <strong>the Lucas Critique and reflexivity.</strong> Market counterparties are not passive training data—drop a massive order or deploy a new predatory strategy, and intelligent opponents adapt and counterattack.</p>
+
+<p>This is where <strong>Swarms (multi-agent collectives)</strong> enter as the exact mirror image of Flows:</p>
+
+<ul>
+
+<li><strong>Mathematical Duality:</strong> A Swarm breaks a macroscopic distribution back down into thinking, game-playing micro-particles; send the agent count \(N \to \infty\), and their collective interaction converges straight back into <strong>Mean-Field Games and distribution measure flows</strong>.</li>
+
+<li><strong>Engineering Synergy:</strong> Leading experimental architectures combine dozens or hundreds of heterogeneous strategic agents (LLM/algorithmic institutions, adversarial market makers) with a Flow Matching engine supplying fast, realistic background order-book liquidity. Even better, Swarms can intentionally trigger crowding, panic cascades, and black-swan crashes inside the simulator, feeding rare counterfactual non-equilibrium trajectories back into Flow models to harden tail-risk control—forming an <strong>adversarial data flywheel</strong> of emergent strategy and continuous risk geometry.</li>
+
+</ul>
+
+<hr />
+
+<p>We have come full circle: starting from a single kilogram of sand poured onto the number line, traveling through vibrating bowls, Maximum Entropy ledgers, Schwartz's smooth weighting windows, infinite-dimensional sand-shoveling geometry, Wall Street's panic-skewed option books, and landing at the intersection of unified multimodal models and multi-agent swarms. A century ago, randomness and distributions were treated as annoying errors to be averaged away. Today, <strong>the distribution itself has become the core geometric entity through which modern mathematics, finance, and artificial intelligence understand, transport, and reshape complex reality.</strong></p>
+
+							<div id="comments"></div>
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="/assets/js/site.js"></script>
+			<script src="/assets/js/comments.js"></script>
+			<script src="/assets/js/jquery.min.js"></script>
+			<script src="/assets/js/browser.min.js"></script>
+			<script src="/assets/js/breakpoints.min.js"></script>
+			<script src="/assets/js/util.js"></script>
+			<script src="/assets/js/main.js"></script>
+
+	</body>
+</html>
