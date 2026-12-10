@@ -77,6 +77,8 @@
 									</ul>
 									<p>Recently</p>
 									<ul class="post-list">
+										<li><span class="post-date">10 Dec 2026</span><span>Two fixes to the Gaia2 judge merged into Meta's Agents Research Environments: a failed judge LLM call is now reported as an error instead of a failed task (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/130">#130</a>), and the judge temperature is configurable (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/129">#129</a>).</span></li>
+										<li><span class="post-date">5 Dec 2026</span><span>Erdős problem 506: the no-three-collinear variant, with integer witness configurations for n = 4..13, merged into the erdosproblems database (<a href="https://github.com/teorth/erdosproblems/pull/581">#581</a>).</span></li>
 										<li><span class="post-date">30 Nov 2026</span><span>Fast-Sinkhorn-CUDA: synthetic benchmark numbers replaced by Tesla T4 measurements; a memory-coalesced column update makes the full solve 2.5–4× faster, 11× faster than a PyTorch baseline with the same precision and stopping rule (<a href="/projects/#fast-sinkhorn-cuda">summary</a>).</span></li>
 										<li><span class="post-date">30 Nov 2026</span><span>Erdős problem 506: corrected f(4) = 3 and recorded f(4..13) with exact witness configurations, merged into the erdosproblems database (<a href="https://github.com/teorth/erdosproblems/pull/573">#573</a>); the no-three-collinear variant is under review (<a href="https://github.com/teorth/erdosproblems/pull/581">#581</a>).</span></li>
 										<li><span class="post-date">30 Nov 2026</span><span>Erdős problem 531 (Folkman numbers): an independent reproduction of F(3) = 54 with a checked DRUP certificate, and colourings giving F(4) ≥ 276, weaker than the known F(4) ≥ 397 (<a href="/projects/#erdos531-folkman">summary</a>).</span></li>
@@ -89,15 +91,19 @@
 										<li><span class="post-date">19 Nov 2026</span><span>PyTorch port of <a href="/projects/#diffusiongemma-repro">DiffusionGemma stage 1</a> at 135M scale.</span></li>
 										<li><span class="post-date">17 Nov 2026</span><span><a href="/projects/#gaia2-ask-or-act">Ask-or-act decisions on Gaia2</a>: experiment and note.</span></li>
 									</ul>
-									<p>Open-source contributions <span class="pub-authors">(status as of 30 November 2026)</span></p>
+									<p>Open-source contributions <span class="pub-authors">(status as of 10 December 2026)</span></p>
 									<ul class="pubs">
+										<li>
+											<span class="pub-title">Meta Agents Research Environments (Gaia2)</span>
+											<span class="pub-authors">Two merged fixes to the Gaia2 judge: a failed LLM judge call is reported as an error instead of an agent failure (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/130">#130</a>), and the judge temperature is configurable (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/129">#129</a>).</span>
+										</li>
 										<li>
 											<span class="pub-title">Optimization Constants in Mathematics — Terence Tao's repository of best-known bounds</span>
 											<span class="pub-authors">One merged contribution to the page on <a href="https://teorth.github.io/optimizationproblems/constants/10c.html">Spencer's discrepancy constant</a>: no matrix of size n ≤ 12 beats the known lower bound 5/√8. The optimum at n = 10 is exactly 5, with the upper bound formalised in Lean 4; n = 11 is settled by an exhaustive search reproduced by two independent programs (<a href="https://github.com/teorth/optimizationproblems/pull/431">#431</a>, <a href="https://github.com/xiao98/spencer-small-n">code and proofs</a>).</span>
 										</li>
 										<li>
 											<span class="pub-title">Erdős Problems database — Terence Tao's companion repository to erdosproblems.com</span>
-											<span class="pub-authors">One merged contribution on <a href="https://www.erdosproblems.com/506">problem 506</a> (fewest circles determined by n points): corrected f(4) = 3 and recorded f(4), …, f(13) with explicit integer configurations counted in exact arithmetic (<a href="https://github.com/teorth/erdosproblems/pull/573">#573</a>). A follow-up records the no-three-collinear variant (<a href="https://github.com/teorth/erdosproblems/pull/581">#581</a>, Open).</span>
+											<span class="pub-authors">Two merged contributions on <a href="https://www.erdosproblems.com/506">problem 506</a> (fewest circles determined by n points): corrected f(4) = 3 and recorded f(4), …, f(13) with explicit integer configurations counted in exact arithmetic (<a href="https://github.com/teorth/erdosproblems/pull/573">#573</a>), then did the same for the variant with no three points collinear (<a href="https://github.com/teorth/erdosproblems/pull/581">#581</a>).</span>
 										</li>
 										<li>
 											<span class="pub-title">OpenEvolve — evolutionary code search</span>
@@ -110,10 +116,6 @@
 										<li>
 											<span class="pub-title">GEPA — reflective prompt and program optimization</span>
 											<span class="pub-authors">Proposed a fix so <code>CompositeStopper</code> calls every stop condition on each check; short-circuiting made <code>mode="all"</code> depend on the order of stateful stoppers. <a href="https://github.com/gepa-ai/gepa/pull/592">#592</a> (Open).</span>
-										</li>
-										<li>
-											<span class="pub-title">Meta Agents Research Environments (Gaia2)</span>
-											<span class="pub-authors">Two open PRs: distinguish failed LLM judge calls from agent failures (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/130">#130</a>, Open) and make the judge temperature configurable (<a href="https://github.com/facebookresearch/meta-agents-research-environments/pull/129">#129</a>, Open).</span>
 										</li>
 										<li>
 											<span class="pub-title">AReaL — reinforcement learning infrastructure</span>
